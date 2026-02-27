@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wizard-container">
+    <div class="wizard-card">
+        <h1>Kickstart Your Plan</h1>
+        <p class="muted">Answer a few questions and we’ll generate a starter split and macro targets.</p>
+
+        <form id="onboarding-form" class="wizard-form">
+            <div class="wizard-step">
+                <h2>1. Primary Goal</h2>
+                <div class="pill-group">
+                    <label class="pill">
+                        <input type="radio" name="goal" value="bulk" required />
+                        <span>Build Muscle (Bulk)</span>
+                    </label>
+                    <label class="pill">
+                        <input type="radio" name="goal" value="cut" />
+                        <span>Lose Fat (Cut)</span>
+                    </label>
+                    <label class="pill">
+                        <input type="radio" name="goal" value="maintain" />
+                        <span>Maintain (Recomp)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2>2. Biometric Basics</h2>
+                <div class="grid-2">
+                    <label>Height (cm)
+                        <input type="number" id="height_cm" required />
+                    </label>
+                    <label>Current Weight (kg)
+                        <input type="number" id="current_weight_kg" required />
+                    </label>
+                    <label>Goal Weight (kg)
+                        <input type="number" id="goal_weight_kg" required />
+                    </label>
+                    <label>Age
+                        <input type="number" id="age" required />
+                    </label>
+                </div>
+                <div class="grid-2">
+                    <label>Sex
+                        <select id="sex" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </label>
+                    <label>Activity Level
+                        <select id="activity_level" required>
+                            <option value="sedentary">Sedentary</option>
+                            <option value="light">Light</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="active">Active</option>
+                            <option value="very_active">Very Active</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="wizard-step">
+                <h2>3. Recommended Plan</h2>
+                <p class="muted small">
+                    We’ll calculate your daily calorie and macro targets using the Mifflin-St Jeor formula with goal-specific adjustments.
+                    <span class="info-chip" title="We estimate your maintenance calories, then adjust them up or down depending on whether you are bulking, cutting, or maintaining.">Why?</span>
+                </p>
+                <div id="macro-summary" class="macro-summary hidden"></div>
+                <div id="split-summary" class="split-summary hidden"></div>
+            </div>
+
+            <button type="submit" class="primary-btn full-width">Save & Continue</button>
+            <p id="onboarding-message" class="status-text"></p>
+        </form>
+    </div>
+</section>
+{% endblock %}
+

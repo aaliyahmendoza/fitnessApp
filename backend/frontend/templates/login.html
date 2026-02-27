@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="muted">Log in or create an account to sync your training data.</p>
+        <form id="login-form" class="auth-form">
+            <label>Email
+                <input type="email" id="login-email" required />
+            </label>
+            <label>Password
+                <input type="password" id="login-password" required />
+            </label>
+            <button type="submit" class="primary-btn full-width">Log In</button>
+        </form>
+        <div class="divider"><span>or</span></div>
+        <form id="register-form" class="auth-form">
+            <label>Name
+                <input type="text" id="register-name" required />
+            </label>
+            <label>Email
+                <input type="email" id="register-email" required />
+            </label>
+            <label>Password
+                <input type="password" id="register-password" required minlength="6" />
+            </label>
+            <button type="submit" class="secondary-btn full-width">Create Account</button>
+        </form>
+        <p id="auth-message" class="status-text"></p>
+    </div>
+</section>
+{% endblock %}
+

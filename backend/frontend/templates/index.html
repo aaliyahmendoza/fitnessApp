@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+    <aside class="sidebar">
+        <div class="card">
+            <h2>Today’s Session</h2>
+            <label>Select Split
+                <select id="split-select"></select>
+            </label>
+            <button id="start-session-btn" class="primary-btn full-width">Start Session</button>
+            <div id="session-exercises" class="session-exercises"></div>
+            <div class="timer">
+                <h3>Rest Timer</h3>
+                <div id="timer-display">00:00</div>
+                <div class="timer-controls">
+                    <button data-seconds="60" class="chip-btn">60s</button>
+                    <button data-seconds="90" class="chip-btn">90s</button>
+                    <button data-seconds="120" class="chip-btn">120s</button>
+                </div>
+                <button id="stop-timer-btn" class="secondary-btn full-width">Stop</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Progress Photos</h2>
+            <form id="photo-form">
+                <input type="file" id="photo-file" accept="image/*" />
+                <button type="submit" class="secondary-btn full-width">Upload</button>
+            </form>
+            <div id="photo-gallery" class="photo-grid"></div>
+        </div>
+    </aside>
+
+    <section class="main-content">
+        <div class="grid-2 stretch">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Bodyweight & Macros</h2>
+                    <button id="log-weight-open" class="ghost-btn small">Log weight</button>
+                </div>
+                <canvas id="weight-chart" height="120"></canvas>
+                <div id="macro-cards" class="macro-grid"></div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Strength Growth</h2>
+                    <select id="strength-exercise-select"></select>
+                </div>
+                <canvas id="strength-chart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Workout Splits</h2>
+                <button id="new-split-btn" class="secondary-btn small">New Split</button>
+            </div>
+            <div id="splits-list" class="splits-list"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Data Export</h2>
+            </div>
+            <button id="export-btn" class="ghost-btn">Download workout history (CSV)</button>
+        </div>
+    </section>
+</section>
+
+<div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modal-title">Log Weight</h2>
+            <button id="modal-close" class="icon-btn">&times;</button>
+        </div>
+        <div id="modal-body"></div>
+    </div>
+</div>
+{% endblock %}
+
