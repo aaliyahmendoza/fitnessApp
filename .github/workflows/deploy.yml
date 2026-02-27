@@ -34,16 +34,11 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: ${{ secrets.EC2_PORT || 22 }}
           script: |
-            export APP_DIR="${{ secrets.EC2_APP_DIR }}"
-            if [ -z "$APP_DIR" ]; then
-              echo "EC2_APP_DIR secret is required."
-              exit 1
-            fi
+            export APP_DIR="/home/ubuntu/fitnessApp"
             if [ ! -d "$APP_DIR" ]; then
               echo "Cloning repository into $APP_DIR ..."
               git clone "https://github.com/${{ github.repository }}.git" "$APP_DIR"
             fi
             cd "$APP_DIR"
-            export APP_DIR="$APP_DIR"
             bash deploy/deploy.sh
 
